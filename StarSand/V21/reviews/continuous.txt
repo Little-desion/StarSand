@@ -1,0 +1,4 @@
+AVPlayerItem ready 35.0
+no write Ended 34.964288293 wall 35.16503703594208 max tick 0.022727166999999326 error nil
+AVPlayerItem ready 12.0
+no write Ended 11.964840793 wall 12.087931036949158 max tick 0.035061209000000204 error nil

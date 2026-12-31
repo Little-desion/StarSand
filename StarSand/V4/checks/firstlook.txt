@@ -1,0 +1,4 @@
+540 frame count | average diff 6.9504085 lowest 1.9943287 225 peak 12.58096 363 jumps [(np.int64(364), 12.6), (np.int64(267), 12.6), (np.int64(369), 12.6), (np.int64(370), 12.6), (np.int64(367), 12.6), (np.int64(368), 12.6), (np.int64(363), 12.6), (np.int64(366), 12.5)]
+local spikes []
+join at 154 mean RGB deltas [5.45 5.28 5.17 5.04 4.91 4.82 4.71]
+join at 330 mean RGB deltas [11.2  11.27 11.36 11.46 11.52 11.57 11.63]

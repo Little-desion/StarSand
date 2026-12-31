@@ -1,0 +1,21 @@
+《一粒沙的宇宙史》｜封面试排
+
+打开「投稿预览.html」可切换两种小字效果和当前草稿的无字原图，点击封面可放大。
+主预览 · 原帧加字
+原画面来自「封面-芯片里的星云.jpg」，1920 × 1080。采用独立文字层，保留正片原帧。
+GPT-6.3 ASTRA · RENDERED WITH CODE
+
+参考 · 生成试排
+内置图像生成工具（ImageGen） · 封面-芯片里的星云-小字试排.png
+像素尺寸 1672 × 941，星云和芯片引脚细节与原图略有差异。仅供排版参考。
+
+生成提示词
+Use case: precise-object-edit.
+Edit target: the supplied, already finished cinematic video frame. Make a subtle typography-only edit for a Bilibili film cover, landscape 16:9. Use the entire existing picture edge to edge as the locked background. Preserve the original frame, camera, resolution, crop, perspective, colors and light, individual fine parallel conductors and pins, the original copper and cool steel blue chip, and the exact orange-blue wispy nebula in the center. Do not reinterpret or enhance the artwork, add stars or simplify any part of the circuit board. 
+Add just one small, sharply typeset horizontal credit line, upper left inside the central 4:3 safe area. Its left edge must sit 16% of the way across the entire wide image (NOT flush to the screen left), and its vertical centre about 8% down. The line should occupy approximately 45% of the image width. A cropped 4:3 version loses 12.5% from each side, so all text must stay between x=15% and x=85% of the frame. Set exactly this text once, including the space on each side of the middle dot, no quotes:
+GPT-6.3 ASTRA · RENDERED WITH CODE
+Use small uppercase, understated but legible, cinematic technical credit typography. The words GPT-6.3 ASTRA are in medium-semibold warm white, with a tiny muted copper-gold centered dot separator. The words RENDERED WITH CODE are in a lighter-weight ivory-white clean modern sans-serif with open tracking. Flat straight screen-aligned text, no warped letters. Cap height around 3.0% of picture height. A very subtle local dark shadow behind the type to separate it from the pins. No visible solid background behind the type. No big lettering, tag, frame, stroke, logo, border, badge, UI, watermark, other graphics or other writing. The chip and the nebula remain the sole visual subject. Return only the full horizontal cover.
+
+原帧加字排版文件
+封面-芯片里的星云-原帧加字.svg
+封面-芯片里的星云-原帧加字.jpg

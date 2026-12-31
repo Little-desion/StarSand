@@ -1,0 +1,68 @@
+// A stratum attached to the stone. Mineralisation and the refraction normal
+// use coordinates on the mesh. They do not follow the screen or the camera.
+vec3 surface(vec3 before,vec3 r,vec3 n,vec3 incident) {
+    float a=S(11.14,12.24,closeup);
+    float zoom=S(11.4,13.92,closeup);
+    vec3 q=r+vec3(19.,1.,0.);
+    vec3 ran=V(q*6.);
+    vec3 chip=V(q*18.);
+    vec3 chips=V(q*41.);
+    float line=r.y-.365*r.x+.052*ran.x+.024*chip.x+.008*chips.y;
+    float plane=abs(line-.008);
+    vec3 k=vec3(r.x+.365*r.y,line,r.z*.58)*4.5+1.7;
+    vec3 w=V(2.31*k);
+    float bed=fb(k*vec3(1.2,6.68,2.1)+.86*w+.36*ran);
+    float ground=fb(k*7.+w+.165*chips);
+    float crust=fb(k*39.+1.07*V(k*9.));
+    float frost=N(k*166.+.41*V(k*42.));
+    float coarse=fb(k*vec3(2.31,1.88,2.27)+.45*w);
+    float vein=abs(fb(k*vec3(2.56,6.51,1.21)+ran)-.503);
+    float sand=fb(k*.9+V(k)+.09*ran);
+    float mineral=sat(1.45*bed+.43*crust+.27*frost-.535);
+    float shade=sat((ground-.238)*1.43);
+    float shine=S(.48,.77,ground+.19*(crust-.45));
+    float trim=S(.388,.657,coarse+.214*(frost-.31));
+    float grey=S(.405,.645,sand+.18*ran.y);
+    vec3 col=mix(vec3(.268,.137,.068),vec3(.217,.258,.303),grey);
+    col=mix(col,vec3(.584,.543,.448),S(.428,.762,ground)*.71);
+    col*=.43+1.2*mineral;
+    col*=.19+.92*shade;
+    vec3 facet=normalize(cross(dFdx(world),dFdy(world)));
+    facet*=sign(dot(facet,n));
+    vec3 nn=normalize(mix(n,facet,.54)+.32*chips+.26*V(k*28.)+.17*V(k*157.));
+    vec3 light=normalize(vec3(.67,.67,.27));
+    float lit=sat(dot(nn,light));
+    vec3 hv=normalize(light-incident);
+    float glint=sat(dot(nn,hv));
+    float spec=pow(glint,6.)*.16+1.96*pow(glint,76.)+7.*pow(glint,344.);
+    vec3 c=col*(vec3(.217,.273,.37)*(.79+.36*nn.y)+lit*vec3(1.74,.87,.331));
+    float film=ga(16.*vein)+ga(89.*vein);
+    c+=vec3(.374,.343,.296)*(.35+.66*mineral)*film*(.18+.64*shine);
+    c+=vec3(1.58,.832,.336)*(spec+.2*shine)*(.15+.85*trim);
+    c*=.393+.94*crust+.45*frost;
+    c*=1.-.69*S(.673,.757,crust+.15*frost);
+    float boundary=plane-.164-.096*(bed-.5)-.119*(coarse-.5)-.022*chips.x;
+    float rust=ga(boundary*16.);
+    float salt=ga((boundary+.029)*85.)+.46*ga((boundary-.061)*129.);
+    vec3 silicaCol=mix(vec3(.018,.018,.028),vec3(.207,.282,.327),.61*trim);
+    silicaCol*=.216+.69*bed+.19*frost;
+    silicaCol+=vec3(.98,.54,.167)*(.3+.88*mineral)*(1.6*spec+pow(shine,5.)*.15);
+    c=mix(c,vec3(.46,.157,.018)*(.24+1.28*mineral)*(.33+crust),.61*rust);
+    c+=vec3(.92,.622,.274)*salt*(.18+shine)*(.31+mineral);
+    float fac=1.-S(-.091,.044,boundary);
+    c=mix(c,silicaCol,fac*.9);
+    c+=vec3(.47,.294,.102)*fac*pow(sat((crust-.256)*1.74),6.)*.39;
+    c=mix(before,c,.34+.61*zoom);
+    vec2 pos=gl_FragCoord.xy/port;
+    vec2 dev=(.69*ran.xy+.21*chip.xy+.072*chips.xy)*.027;
+    float covered=(1.-S(-.121,.014,boundary))*(1.-S(-.73,-.55,r.z));
+    float blur=S(13.49,14.72,closeup);
+    float trans=covered*(.48+.38*trim+.14*mineral)*S(12.66,13.8,closeup);
+    trans=max(trans,(1.-S(.096,.171,plane))*S(13.72,14.58,closeup));
+    trans=mix(trans,1.,S(14.43,14.826,closeup));
+    float lod=clamp(3.98*(1.-blur)+1.7*(1.-trim)*(1.-blur),0.,4.4);
+    vec3 behind=textureLod(inside,pos+dev*(1.-blur),lod).rgb;
+    vec3 beam=behind*mix(vec3(.688,.513,.379),vec3(1.),blur);
+    return mix(before,mix(c,beam,trans),a);
+}
+

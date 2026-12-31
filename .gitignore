@@ -1,0 +1,49 @@
+# Python / Node environments
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# OS metadata
+.DS_Store
+._*
+
+# Large rendered media, audio stems, simulation caches & external assets
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.flac
+*.mp3
+*.bin
+*.npy
+*.npz
+*.hdr
+*.exr
+*.tif
+*.tiff
+*.otf
+*.ttf
+*.log
+
+# Build & check outputs inside StarSand/
+StarSand/cache/instruments/
+StarSand/cache/orchestra.json
+StarSand/*/render/
+StarSand/*/assets/
+StarSand/render/
+StarSand/checks/*.jpg
+StarSand/checks/*.png
+StarSand/*/checks/*.jpg
+StarSand/*/checks/*.png
+StarSand/FocusStudy/checks/*.jpg
+StarSand/FocusStudy/checks/*.png
+StarSand/FocusStudy/Glide/checks/*.jpg
+StarSand/FocusStudy/Glide/checks/*.png
+StarSand/FocusStudy/physics.txt
+StarSand/FocusStudy/simulate
+StarSand/FocusStudy/checks/play
+StarSand/FocusStudy/Glide/checks/play
+StarSand/*/checks/playback
+StarSand/*/edit/assets/
+output/

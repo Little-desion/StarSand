@@ -1,0 +1,3 @@
+V19 240 frames, average and max deviation at 224x126 0.53841632604599 0.6865079402923584
+V20 240 frames, average and max deviation at 224x126 0.5643076300621033 0.6992276310920715
+audio offset, samples 0 correlation 0.9995551705360413

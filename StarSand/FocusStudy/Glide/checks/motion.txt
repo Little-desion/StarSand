@@ -1,0 +1,14 @@
+original
+Height extrema [(3.3, -0.003), (6.13, 2.62), (6.9, 2.507)]
+Tilt turning points [(0.23, 8.94), (1.43, 14.09), (3.2, -1.48)]
+Tilt speed, deg/s 19.81 height increases 132
+1.5s to 3.3s change in projected sea plane, % height 40.57
+Z reversals 0
+extent uv [0.413 0.375] [0.627 0.652]
+design
+Height extrema []
+Tilt turning points []
+Tilt speed, deg/s 3.81 height increases 0
+1.5s to 3.3s change in projected sea plane, % height -0.87
+Z reversals 0
+extent uv [0.455 0.357] [0.585 0.736]

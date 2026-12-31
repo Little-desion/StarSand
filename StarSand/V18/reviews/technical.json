@@ -1,0 +1,90 @@
+{
+  "scope": "technical",
+  "status": "passed",
+  "file": "<local-openmotion-project> · 火落在一粒沙上.mp4",
+  "expected": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 110,
+    "audio": "required"
+  },
+  "checks": [
+    {
+      "name": "file",
+      "status": "passed",
+      "details": "376068841 bytes"
+    },
+    {
+      "name": "probe",
+      "status": "passed",
+      "details": "ffprobe read stream and container metadata."
+    },
+    {
+      "name": "mp4-container",
+      "status": "passed",
+      "details": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    {
+      "name": "video-stream",
+      "status": "passed",
+      "details": "1 video stream(s); h264; yuv420p"
+    },
+    {
+      "name": "dimensions",
+      "status": "passed",
+      "details": "1920×1080"
+    },
+    {
+      "name": "frame-rate",
+      "status": "passed",
+      "details": "nominal=30/1; average=30/1"
+    },
+    {
+      "name": "audio",
+      "status": "passed",
+      "details": "1 audio stream(s); policy=required; codecs=aac"
+    },
+    {
+      "name": "duration",
+      "status": "passed",
+      "details": "actual=110s; expected=110s; tolerance=0.1s; container=110s"
+    },
+    {
+      "name": "full-decode",
+      "status": "passed",
+      "details": "3300 video frames and all audio streams decoded without reported errors."
+    },
+    {
+      "name": "decoded-duration",
+      "status": "passed",
+      "details": "3300 decoded frames; expected=3300"
+    },
+    {
+      "name": "seek-first",
+      "status": "passed",
+      "details": "Seek and decode at 0.000000s."
+    },
+    {
+      "name": "seek-middle",
+      "status": "passed",
+      "details": "Seek and decode at 55.000000s."
+    },
+    {
+      "name": "seek-last",
+      "status": "passed",
+      "details": "Seek and decode at 109.966667s."
+    },
+    {
+      "name": "unchanged-file",
+      "status": "passed",
+      "details": "File identity, size and modification time compared across verification."
+    }
+  ],
+  "remainingChecks": [
+    "Inspect final-file frames against the brief and storyboard.",
+    "Play the exported MP4 through, seek, and replay in the target browser/player.",
+    "Check intended sound, audible content and synchronization against the brief; optional audio does not prove a requested soundtrack exists."
+  ],
+  "sha256": "e00e5ae0b7ff31afcd12e74d79bf9fde147460054dbe66838167b44f3ca5e34f"
+}

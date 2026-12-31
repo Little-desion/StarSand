@@ -1,0 +1,50 @@
+frames 5400 5400
+minimal change between consecutive frames 0.0037910997732426305
+middle strip 0-255 absolute deviation [0.484 0.503 0.539 0.592 0.985] maximum at 5399
+frames over threshold 0 []
+line 6.366667 8.833333 change [ 0.5  14.58  0.48]
+line 11.5 14.6 change [ 0.47 15.54  0.49]
+line 21.166667 24.866667 change [ 0.51 12.77  0.4 ]
+line 33.633333 37.233333 change [ 0.47 16.11  0.5 ]
+title 49.066667 51.566667 change [0.48 9.21 0.47]
+line 53.066667 56.733333 change [ 0.51 13.94  0.54]
+line 58.666667 62.233333 change [ 0.5  12.49  0.48]
+line 64.7 67.8 change [ 0.48 15.74  0.49]
+line 104.0 108.3 change [ 0.53 14.32  0.52]
+line 111.0 115.0 change [ 0.55 12.09  0.51]
+line 121.8 125.6 change [ 0.49 10.59  0.51]
+line 130.0 133.6 change [ 0.52 20.56  0.54]
+line 152.0 155.6 change [0.52 7.15 0.51]
+line 172.1 176.5 change [0.5  9.32 0.49]
+first and last frame mean 27.959467120181404 3.016900510204082
+edit 38 difference from source [0.61 0.58 0.59] motion [22.61 22.59 21.79]
+edit 40 difference from source [0.6  0.6  0.59] motion [23.36 23.24 23.06]
+edit 42.1667 difference from source [0.48 0.48 0.48] motion [3.9  4.03 4.06]
+edit 42.45 difference from source [0.47 0.48 0.47] motion [3.46 3.43 3.48]
+edit 43.065 difference from source [0.49 0.48 0.48] motion [3.66 3.69 3.76]
+edit 44.27 difference from source [0.47 0.48 0.47] motion [4.69 4.68 4.72]
+edit 48 difference from source [0.48 0.5  0.49] motion [7.99 8.06 8.  ]
+edit 50 difference from source [0.45 0.45 0.46] motion [7.71 7.45 7.44]
+edit 53 difference from source [0.49 0.47 0.5 ] motion [4.38 4.21 4.13]
+edit 110 difference from source [0.5  0.52 0.51] motion [12.71 12.55 12.23]
+edit 121 difference from source [0.49 0.48 0.48] motion [3.03 3.06 3.09]
+edit 128 difference from source [0.54 0.53 0.54] motion [4.4  4.38 4.27]
+edit 135 difference from source [0.52 0.51 0.51] motion [5.26 5.27 5.31]
+edit 142 difference from source [0.53 0.53 0.52] motion [6.06 5.97 5.84]
+edit 145.17 difference from source [0.5  0.48 0.48] motion [9.28 9.11 9.19]
+edit 153 difference from source [0.5  0.51 0.52] motion [6.16 6.12 6.14]
+edit 164 difference from source [0.52 0.54 0.52] motion [2.48 2.51 2.5 ]
+edit 170 difference from source [0.51 0.51 0.52] motion [6.89 6.86 6.77]
+edit 178 difference from source [0.55 0.56 0.55] motion [3.49 3.44 3.44]
+edit 179.12 difference from source [0.53 0.55 0.54] motion [0.52 0.39 0.71]
+clock plate 112 difference 0.5
+clock plate 113.5 difference 7.45
+clock plate 116 difference 10.76
+clock plate 127 difference 9.53
+clock plate 131 difference 11.02
+clock plate 141.9 difference 7.71
+clock plate 142.15 difference 7.39
+clock plate 148.71 difference 12.15
+clock plate 149.53 difference 4.04
+clock plate 150.8 difference 0.44
+mean frame changes 41, 41.5, 42 ... 44.5 [8.33 5.07 3.77 3.64 3.81 3.83 4.74 5.41]

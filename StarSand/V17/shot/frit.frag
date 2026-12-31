@@ -1,0 +1,40 @@
+#version 410 core
+uniform float t;
+uniform sampler3D vol;
+uniform vec3 eye;
+in vec3 n,local,globalPos;
+in float zf;
+flat in vec4 substance;
+flat in float maturity;
+out vec4 frag;
+void main(){
+    float a=maturity;
+    if(globalPos.y<-.004||a>1.03)discard;
+    vec3 l=normalize(vec3(-.584,.65,-.47));
+    vec3 v=normalize(globalPos-eye-vec3(.0,3.82,.0));
+    vec3 p=textureLod(vol,(local*4.42+substance.xyz*92.)/128.,.0).xyz-.5;
+    vec3 face=normalize(n+.164*p);
+    float s=substance.w;
+    float grey=smoothstep(.238,.31,s)*(1.-smoothstep(.39,.49,s));
+    float amber=smoothstep(.129,.18,s)*(1.-smoothstep(.225,.28,s))+.647*smoothstep(.5,.579,s)*(1.-smoothstep(.58,.616,s));
+    vec3 albedo=mix(vec3(.71,.61,.52),vec3(.264,.282,.334),grey);
+    albedo=mix(albedo,vec3(.751,.33,.092),amber);
+    albedo=mix(vec3(.037,.027,.028),albedo,smoothstep(.081,.131,s));
+    float rim=1.-clamp(dot(face,-v),.0,1.);
+    float spec=pow(max(.0,dot(reflect(v,face),l)),33.);
+    float diffuse=max(.0,dot(face,l));
+    float sky=.513+.437*face.y;
+    float shade=smoothstep(-.008,.026,globalPos.y);
+    vec3 c=albedo*(vec3(.021,.029,.052)*sky+vec3(.187,.126,.073)*diffuse)+vec3(.37,.32,.241)*spec;
+    c*=.31+.82*shade;
+    c+=vec3(.022,.028,.047)*rim*rim;
+    float heat=a+.136*(.51-face.y)+.108*p.x;
+    float red=smoothstep(-.34,.387,heat);
+    float white=smoothstep(.147,.857,heat);
+    float energy=(.36+substance.y*.76+.53*rim*rim);
+    c+=vec3(.751,.038,.005)*red*red*energy;
+    c+=vec3(1.531,.611,.093)*white*energy;
+    c+=vec3(.562,.341,.147)*rim*rim*white;
+    float vis=smoothstep(-.0035,.0035,globalPos.y)*(1.-smoothstep(.65,1.,a));
+    frag=vec4(c*vis,vis);
+}

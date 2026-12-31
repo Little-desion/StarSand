@@ -1,0 +1,8 @@
+0 6 sec, offset 0 samples, corr 0.998
+6 12 sec, offset 0 samples, corr 0.9978
+12 18 sec, offset 0 samples, corr 0.9994
+18 24 sec, offset 0 samples, corr 0.9987
+24 30 sec, offset 0 samples, corr 0.9995
+30 36 sec, offset 0 samples, corr 0.999
+36 42 sec, offset 0 samples, corr 0.999
+42 48 sec, offset 0 samples, corr 0.9974

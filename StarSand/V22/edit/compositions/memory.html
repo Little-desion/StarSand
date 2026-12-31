@@ -1,0 +1,55 @@
+<template>
+<style>
+@font-face { font-family: "Noto Serif CJK SC"; src: url("assets/fonts/c2d3aa49-7238-4de3-910f-d1437e692d32.otf"); font-weight: 500; font-style: normal; }
+#memory-art {position:absolute;inset:0;pointer-events:none}
+#memory-art .line {position:absolute;left:0;right:0;top:814px;height:210px;display:flex;justify-content:center;align-items:center}
+#memory-art .verse {display:block;position:relative;box-sizing:border-box;white-space:nowrap;color:#fffdf4;font:500 46px/1.5 "Noto Serif CJK SC",serif;letter-spacing:5px;padding:63px 116px 63px 142px;text-shadow:0 2px 4px #061025,0 1px 12px rgba(0,5,15,.95);background:radial-gradient(ellipse closest-side,rgba(1,5,16,.55) 16%,rgba(1,7,17,.36) 60%,transparent);}
+#memory-art .nameplate {position:absolute;left:136px;top:141px;width:1110px;height:206px;display:flex;align-items:center;justify-content:flex-start}
+#memory-art .bookname {font:500 84px/1.42 "Noto Serif CJK SC",serif;letter-spacing:13px;white-space:nowrap;color:#211519;text-shadow:0 1px 5px rgba(255,235,205,.68),0 1px 22px rgba(255,232,190,.71)}
+#heartbeat {position:absolute;left:98px;top:78px;width:285px;height:110px}
+#reading {position:absolute;left:0;top:0;width:100%;color:#fff9ed;filter:drop-shadow(0 1px 3px #070a12) drop-shadow(0 0 16px #1c14278a)}
+#reading .legend {font:500 25px/1.2 "Noto Serif CJK SC",serif;letter-spacing:3px;display:flex;align-items:center;justify-content:space-between}
+#reading .part {font-size:21px;letter-spacing:3px;opacity:.88}
+#reading .axis {position:relative;height:13px;margin-top:10px;border-bottom:2px solid rgba(255,248,237,.66);background:repeating-linear-gradient(90deg,rgba(255,248,237,.78) 0px,rgba(255,248,237,.78) 2px,transparent 2px,transparent 28.3px) bottom left / 100% 7px no-repeat}
+#elapsed {position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:#ffcc7f;transform-origin:0% 50%}
+#reading .scale {display:flex;justify-content:space-between;font:18px/1.25 Menlo,monospace;letter-spacing:1px;margin-top:9px}
+</style>
+<div id="memory-art" data-composition-id="memory" data-hf-id="hf-memory-art" data-width="1920" data-height="1080" data-duration="142">
+ <div id="star" class="clip line" data-hf-id="hf-star" data-start="6.366667" data-duration="2.466666" data-track-index="0"><span class="verse" data-hf-id="hf-first" id="v1">从前，我住在一颗星星里。</span></div>
+ <div id="departure" class="clip line" data-hf-id="hf-depart" data-start="11.5" data-duration="3.1" data-track-index="0"><span class="verse" data-hf-id="hf-second" id="v2">离开那天，我没来得及回头。</span></div>
+ <div id="sundisk" class="clip line" data-hf-id="hf-sundisk" data-start="21.166667" data-duration="3.7" data-track-index="1"><span class="verse" data-hf-id="hf-third" id="v3">太阳亮起来的时候，我已经在路上了。</span></div>
+ <div id="mountain" class="clip line" data-hf-id="hf-mountain" data-start="33.633333" data-duration="3.6" data-track-index="1"><span class="verse" data-hf-id="hf-fourth" id="v4">在地球上，我做了很久的山。</span></div>
+ <div id="booktitle" class="clip nameplate" data-hf-id="hf-booktitle" data-start="49.066667" data-duration="2.500000" data-track-index="3"><span id="titletext" data-hf-id="hf-titletext" class="bookname">一粒沙的宇宙史</span></div>
+ <div id="hour" class="clip line" data-hf-id="hf-hour" data-start="53.066667" data-duration="3.666666" data-track-index="2"><span class="verse" data-hf-id="hf-fifth" id="v5">你们把沙子装进玻璃，量时间。</span></div>
+ <div id="spectrum" class="clip line" data-hf-id="hf-spectrum" data-start="58.666667" data-duration="3.566666" data-track-index="2"><span class="verse" data-hf-id="hf-sixth" id="v6">又把沙子熔成玻璃，拆开一束光。</span></div>
+ <div id="kiln" class="clip line" data-hf-id="hf-kiln" data-start="64.700000" data-duration="3.1" data-track-index="2"><span class="verse" data-hf-id="hf-seventh" id="v7">轮到我，你们出了一道题。</span></div>
+ <div id="cycle" class="clip line" data-hf-id="hf-cycle" data-start="104" data-duration="4.3" data-track-index="2"><span class="verse" data-hf-id="hf-eighth" id="v8">你们把我做成芯片，只为算半秒。</span></div>
+ <div id="infall" class="clip line" data-hf-id="hf-infall" data-start="111" data-duration="4" data-track-index="2"><span class="verse" data-hf-id="hf-ninth" id="v9">我是怎么逃出那颗星的？</span></div>
+ <div id="falling" class="clip line" data-hf-id="hf-falling" data-start="121.8" data-duration="3.8" data-track-index="2"><span class="verse" data-hf-id="hf-eleventh" id="v11">起初，我也在往里坠。</span></div>
+ <div id="escape" class="clip line" data-hf-id="hf-escape" data-start="130" data-duration="3.6" data-track-index="2"><span class="verse" data-hf-id="hf-tenth" id="v10">差一点，我就出不来了。</span></div>
+ <div id="heartbeat" class="clip" data-hf-id="hf-beat" data-start="113" data-duration="29" data-track-index="4">
+  <div id="reading" data-hf-id="hf-reading">
+   <div class="legend">核心坍缩<span class="part">演算示意</span></div>
+   <div class="axis"><div id="elapsed" data-hf-id="hf-elapsed"></div></div>
+   <div class="scale"><span>0.000 s</span><span>0.500 s</span></div>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+ const m=gsap.timeline({paused:true});
+ for (const [sel,at,end] of [["#v1",6.366667,8.833333],["#v2",11.5,14.6],["#v3",21.166667,24.866667],["#v4",33.633333,37.233333],["#v5",53.066667,56.733333],["#v6",58.666667,62.233333],["#v7",64.7,67.8],["#v8",104.,108.3],["#v9",111,115],["#v11",121.8,125.6],["#v10",130,133.6]]) {
+  m.fromTo(sel,{opacity:0,y:9},{opacity:1,y:0,duration:.32,ease:"power2.out"},at);
+  m.to(sel,{opacity:0,duration:.26,ease:"sine.in"},end-.27);
+  m.set(sel,{opacity:0},end);
+ }
+ m.fromTo("#titletext",{opacity:0},{opacity:1,duration:.43,ease:"sine.out"},49.066667);
+ m.to("#titletext",{opacity:0,duration:.32,ease:"sine.inOut"},51.236667);
+ m.set("#titletext",{opacity:0},51.566667);
+ m.fromTo("#reading",{opacity:0},{opacity:.95,duration:.68,ease:"sine.inOut"},113.05);
+ m.fromTo("#elapsed",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:.81,duration:28.5,ease:"none"},113.5);
+ window.__timelines.memory=m;
+})();
+</script>
+</template>
+

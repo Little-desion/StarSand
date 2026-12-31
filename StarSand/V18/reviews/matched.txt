@@ -1,0 +1,3 @@
+0 33 990 / 990 identical video packets
+33 46 0 / 390 identical video packets
+46 110 1920 / 1920 identical video packets

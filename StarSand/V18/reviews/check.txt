@@ -1,0 +1,14 @@
+frames 3300 3300
+minimal change between consecutive frames 0.9769699546485261
+middle strip 0-255 absolute deviation [0.478 0.491 0.522 0.546 0.625] maximum at 1524
+frames over threshold 0 []
+line 6.366667 8.833333 change [ 0.51 14.53  0.51]
+line 11.5 14.6 change [ 0.48 15.51  0.49]
+line 21.166667 24.866667 change [ 0.49 12.75  0.4 ]
+line 33.633333 37.233333 change [ 0.48 16.45  0.56]
+title 49.066667 51.566667 change [0.48 9.17 0.47]
+line 53.066667 56.733333 change [ 0.49 13.94  0.56]
+line 58.666667 62.233333 change [ 0.51 12.5   0.47]
+line 64.7 67.8 change [ 0.49 15.76  0.46]
+line 104.0 108.3 change [ 0.52 13.14  0.53]
+first and last frame mean 27.959467120181404 78.5704010770975

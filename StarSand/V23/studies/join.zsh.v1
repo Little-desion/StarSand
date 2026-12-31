@@ -1,0 +1,18 @@
+#!/bin/zsh
+set -euo pipefail
+cd "${0:A:h}"
+source ../.venv/bin/activate
+(
+cd render
+for q in Escape Turn Die;do print "file '$q.mp4'";done > finalChapter.txt
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i finalChapter.txt -map 0:v:0 -c copy -movflags +faststart Return38.mp4
+for q in Filament110 Collapse32 Return38;do print "file '$q.mp4'";done > picture.txt
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i picture.txt -map 0:v:0 -c copy -movflags +faststart Journey180.mp4
+for f in Return38 Journey180;do ffprobe -v error -show_entries stream=width,height,nb_frames,duration -of csv "$f.mp4"; stat -f '%z bytes' "$f.mp4";done
+)
+python checks/length.py render/Journey180.mp4 > reviews/clockPlate.txt
+python checks/seams.py render/Journey180.mp4 > reviews/joins.txt
+cat reviews/clockPlate.txt
+head -2 reviews/joins.txt
+tail -19 reviews/joins.txt
+

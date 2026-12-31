@@ -1,0 +1,24 @@
+<template>
+<style>
+@font-face { font-family: "Noto Serif CJK SC"; src: url("assets/fonts/c2d3aa49-7238-4de3-910f-d1437e692d32.otf"); font-weight: 500; font-style: normal; }
+#glass-art {position:absolute;inset:0;pointer-events:none}
+#glass-art .line {position:absolute;left:0;right:0;top:814px;height:210px;display:flex;justify-content:center;align-items:center}
+#glass-art .verse {display:block;position:relative;box-sizing:border-box;white-space:nowrap;color:#fffdf4;font:500 46px/1.5 "Noto Serif CJK SC",serif;letter-spacing:5px;padding:63px 116px 63px 142px;text-shadow:0 2px 4px #061025,0 1px 12px rgba(0,5,15,.95);background:radial-gradient(ellipse closest-side,rgba(1,5,16,.55) 16%,rgba(1,7,17,.36) 60%,transparent);}
+</style>
+<div id="glass-art" data-composition-id="glass" data-hf-id="hf-glass-art" data-width="1920" data-height="1080" data-duration="26">
+ <div id="hour" class="clip line" data-hf-id="hf-hour" data-start="5.066667" data-duration="3.666666" data-track-index="0"><span class="verse" data-hf-id="hf-fifth" id="v5">你们把沙子装进玻璃，量时间。</span></div>
+ <div id="moon" class="clip line" data-hf-id="hf-moon" data-start="10.666667" data-duration="3.566666" data-track-index="0"><span class="verse" data-hf-id="hf-sixth" id="v6">又把沙子熔成玻璃，看星星。</span></div>
+ <div id="brass" class="clip line" data-hf-id="hf-brass" data-start="16.7" data-duration="3.1" data-track-index="0"><span class="verse" data-hf-id="hf-seventh" id="v7">轮到我，你们出了一道题。</span></div>
+</div>
+<script>
+(()=>{
+ const m=gsap.timeline({paused:true});
+ for (const [sel,at,end] of [["#v5",5.066667,8.733333],["#v6",10.666667,14.233333],["#v7",16.7,19.8]]) {
+  m.fromTo(sel,{opacity:0,y:9},{opacity:1,y:0,duration:.32,ease:"power2.out"},at);
+  m.to(sel,{opacity:0,duration:.26,ease:"sine.in"},end-.27);
+  m.set(sel,{opacity:0},end);
+ }
+ window.__timelines.glass=m;
+})();
+</script>
+</template>

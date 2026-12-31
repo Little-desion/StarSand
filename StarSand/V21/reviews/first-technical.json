@@ -1,0 +1,85 @@
+{
+  "scope": "technical",
+  "status": "failed",
+  "file": "<local-openmotion-project> · 火落在一粒沙上.mp4",
+  "expected": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 142,
+    "audio": "required"
+  },
+  "checks": [
+    {
+      "name": "file",
+      "status": "passed",
+      "details": "759928601 bytes"
+    },
+    {
+      "name": "probe",
+      "status": "passed",
+      "details": "ffprobe read stream and container metadata."
+    },
+    {
+      "name": "mp4-container",
+      "status": "passed",
+      "details": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    {
+      "name": "video-stream",
+      "status": "passed",
+      "details": "1 video stream(s); h264; yuv420p"
+    },
+    {
+      "name": "dimensions",
+      "status": "passed",
+      "details": "1920×1080"
+    },
+    {
+      "name": "frame-rate",
+      "status": "passed",
+      "details": "nominal=30/1; average=30/1"
+    },
+    {
+      "name": "audio",
+      "status": "passed",
+      "details": "1 audio stream(s); policy=required; codecs=aac"
+    },
+    {
+      "name": "duration",
+      "status": "passed",
+      "details": "actual=142s; expected=142s; tolerance=0.1s; container=142s"
+    },
+    {
+      "name": "full-decode",
+      "status": "failed",
+      "details": "Verification process timed out (60 seconds)."
+    },
+    {
+      "name": "seek-first",
+      "status": "passed",
+      "details": "Seek and decode at 0.000000s."
+    },
+    {
+      "name": "seek-middle",
+      "status": "passed",
+      "details": "Seek and decode at 71.000000s."
+    },
+    {
+      "name": "seek-last",
+      "status": "passed",
+      "details": "Seek and decode at 141.966667s."
+    },
+    {
+      "name": "unchanged-file",
+      "status": "passed",
+      "details": "File identity, size and modification time compared across verification."
+    }
+  ],
+  "remainingChecks": [
+    "Inspect final-file frames against the brief and storyboard.",
+    "Play the exported MP4 through, seek, and replay in the target browser/player.",
+    "Check intended sound, audible content and synchronization against the brief; optional audio does not prove a requested soundtrack exists."
+  ],
+  "sha256": "83ef07453879c8dfc1a4ed41021f673466539cb93a2feef1f47cf3b1bb7b88cd"
+}

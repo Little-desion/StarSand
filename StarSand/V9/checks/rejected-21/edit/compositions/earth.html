@@ -1,0 +1,23 @@
+<template>
+<style>
+@font-face { font-family: "Noto Serif CJK SC"; src: url("assets/fonts/c2d3aa49-7238-4de3-910f-d1437e692d32.otf"); font-weight: 500; font-style: normal; }
+#earth-art {position:absolute;inset:0;pointer-events:none}
+#earth-art .line {position:absolute;left:0;right:0;top:814px;height:210px;display:flex;justify-content:center;align-items:center}
+#earth-art .verse {display:block;position:relative;box-sizing:border-box;white-space:nowrap;color:#fffdf4;font:500 46px/1.5 "Noto Serif CJK SC",serif;letter-spacing:5px;padding:63px 116px 63px 142px;text-shadow:0 2px 4px #061025,0 1px 12px rgba(0,5,15,.95);background:radial-gradient(ellipse closest-side,rgba(1,5,16,.55) 16%,rgba(1,7,17,.36) 60%,transparent);}
+</style>
+<div id="earth-art" data-composition-id="earth" data-hf-id="hf-earth-art" data-width="1920" data-height="1080" data-duration="30">
+ <div id="sundisk" class="clip line" data-hf-id="hf-sundisk" data-start="3.166667" data-duration="3.7" data-track-index="0"><span class="verse" data-hf-id="hf-third" id="v3">太阳亮起来的时候，我已经在路上了。</span></div>
+ <div id="mountain" class="clip line" data-hf-id="hf-mountain" data-start="15.633333" data-duration="3.6" data-track-index="0"><span class="verse" data-hf-id="hf-fourth" id="v4">在地球上，我做了很久的山。</span></div>
+</div>
+<script>
+(()=>{
+ const m=gsap.timeline({paused:true});
+ for (const [sel,at,end] of [["#v3",3.166667,6.866667],["#v4",15.633333,19.233333]]) {
+  m.fromTo(sel,{opacity:0,y:9},{opacity:1,y:0,duration:.32,ease:"power2.out"},at);
+  m.to(sel,{opacity:0,duration:.26,ease:"sine.in"},end-.27);
+  m.set(sel,{opacity:0},end);
+ }
+ window.__timelines.earth=m;
+})();
+</script>
+</template>

@@ -1,0 +1,6 @@
+0 37 1110 / 1110 identical video packets
+37 46 0 / 270 identical video packets
+46 68 660 / 660 identical video packets
+68 74 0 / 180 identical video packets
+74 94 0 / 600 identical video packets
+94 110 0 / 480 identical video packets

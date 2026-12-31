@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一粒沙的宇宙史 · 火落在一粒沙上</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+body {margin:0}
+#main {position:relative; width:1920px; height:1080px; background:#020409; overflow:hidden}
+#flight, #memory {position:absolute; inset:0; width:100%; height:100%}
+#flight {object-fit:cover; z-index:1}
+#memory {z-index:3}
+</style>
+</head>
+<body>
+<div id="main" data-hf-id="hf-w0k2" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">
+ <video id="flight" data-hf-id="hf-flight" class="clip" data-start="0" data-duration="30" data-track-index="0" src="assets/imported/365c1b1f-5ac4-4175-a69e-5aa1ce77b81d.mp4" muted playsinline preload="auto"></video>
+ <audio id="score" data-hf-id="hf-music" class="clip" data-start="0" data-duration="30" data-track-index="1" src="assets/imported/0a74c054-4859-418d-b72b-0a32eebfabad.wav" data-volume="1"></audio>
+ <audio id="shore" data-hf-id="hf-foley" class="clip" data-start="0" data-duration="30" data-track-index="2" src="assets/imported/957b2dbc-dd54-4f74-a896-229ea438b2bf.wav" data-volume="1"></audio>
+ <div id="memory" data-hf-id="hf-memory" class="clip" data-composition-id="memory" data-composition-src="compositions/memory.html" data-start="0" data-duration="30" data-track-index="3" data-track-kind="captions"></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const film=gsap.timeline({paused:true});
+film.to({end:0},{end:1,ease:"none",duration:30},0);
+window.__timelines.main=film;
+</script>
+</body>
+</html>

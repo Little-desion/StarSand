@@ -1,0 +1,9 @@
+frames 2220 out-of-verse area mean difference 1.00, largest 1.83 at 4.633 s
+high-contrast subtitle from 7.867 to 10.800
+high-contrast subtitle from 11.533 to 14.567
+high-contrast subtitle from 21.233 to 24.833
+high-contrast subtitle from 33.667 to 37.200
+high-contrast subtitle from 53.100 to 56.700
+high-contrast subtitle from 58.700 to 62.200
+high-contrast subtitle from 64.767 to 67.767
+image delta >3 []

@@ -1,0 +1,33 @@
+{
+  "version": "e8a66f18-964e-4d39-b052-001345fd0b17",
+  "revision": "0fab8b02252a09e81a704f73b4ce703164eddb381cf5a8d6c4eb1fef49515817",
+  "exportSpec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 142,
+    "audio": "required"
+  },
+  "assets": [
+    {
+      "itemId": "filament",
+      "path": "assets/imported/4690b8aa-ee6d-4f51-a365-0e7b18f2895a.mp4",
+      "sha256": "fad1b3f848536bd29c6c5ec479a60e42db31e462fab42d7561d30e277457cd06"
+    },
+    {
+      "itemId": "collapse",
+      "path": "assets/imported/e2613cac-d0e6-4378-bbf5-e0cd8e3b71cd.mp4",
+      "sha256": "f8d69a0696ddf224e53f8225049640edc23f7d513f73159464c11f4e37d16c53"
+    },
+    {
+      "itemId": "score",
+      "path": "assets/imported/ec9a0cb5-0b46-481a-ab82-0d87e2bff7ee.wav",
+      "sha256": "ee97a945f44a1396d34e45262a5f00a42d06b611bc80b540efef9b3fe57073a3"
+    },
+    {
+      "itemId": "shore",
+      "path": "assets/imported/c20a2833-36c6-4b15-931f-5306010b9c01.wav",
+      "sha256": "fa181afa17b4479e47ccceb98f970eb5923ba54ca594a45c815780d8c7ed90d1"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Start 107 length 35 seconds {'programs': [], 'stream_groups': [], 'streams': [{'codec_name': 'h264', 'width': 1920, 'height': 1080, 'avg_frame_rate': '30/1', 'duration': '35.000000', 'nb_frames': '1050'}, {'codec_name': 'aac', 'channels': 2, 'avg_frame_rate': '0/0', 'duration': '35.000000', 'nb_frames': '1642'}]}
+Frame deviation (mean, worst) 0.331 0.491
+Audio offset (24kHz samples) 0 normalized correlation 0.99989027

@@ -1,0 +1,9 @@
+142 145.17 Dust x,y [0.639 0.47 ] [0.718 0.513] radial velocity [0.08  0.119] peak angle speed 28.96
+145.17 152 Dust x,y [0.486 0.465] [0.637 0.574] radial velocity [0.08  0.206] peak angle speed 14.273
+152 158.2 Dust x,y [0.424 0.437] [0.499 0.634] radial velocity [0.207 0.388] peak angle speed 38.311
+158.2 164 Dust x,y [0.48  0.635] [0.504 0.68 ] radial velocity [0.389 0.845] peak angle speed 9.954
+164 171 Dust x,y [0.42 0.65] [0.483 0.827] radial velocity [0.852 5.706] peak angle speed 10.207
+171 179.2 Dust x,y [0.439 0.524] [0.493 0.665] radial velocity [3.41  8.981] peak angle speed 5.529
+179.2 180 Dust x,y [0.493 0.523] [0.493 0.524] radial velocity [1.794 3.305] peak angle speed 1.399
+Core enters x=0 at 156.3
+Playback interval 1140 frames. End remains on the core. [0.5 0.5]

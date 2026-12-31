@@ -1,0 +1,126 @@
+#version 410 core
+in vec3 normal,world,local;
+flat in vec4 mat;
+in vec2 st;
+in float depth;
+in vec3 sm;
+uniform bool solar,shell;
+uniform sampler3D dust;
+uniform sampler2D shadow;
+uniform vec3 eye;
+uniform float t,focus;
+out vec4 frag;
+float N(vec3 u){return textureLod(dust,u/128.,0.).r;}
+vec3 V(vec3 u){return textureLod(dust,u/128.,0.).xyz-.5;}
+float fb(vec3 u){return .48*N(u)+.29*N(2.21*u+8.)+.163*N(4.2*u)+.067*N(8.91*u);}
+#define S smoothstep
+#define sat(x) clamp(x,0.,1.)
+#define ga(x) exp(-((x)*(x)))
+float direct(vec3 p){
+ if(max(abs(p.x),abs(p.y))>1.)return .68;
+ float a=0.;
+ for(int k=0;k<9;k++){
+    float c=float(k)*2.399963;
+    vec2 q=p.xy*.5+.5+.00077*vec2(cos(c),sin(c))*sqrt(float(k)/9.);
+    a+=S(-.000072,.00014,textureLod(shadow,q,0.).r-.5*p.z-.5+.000077);
+ }
+ return mix(a/9.,.68,S(.82,1.,max(abs(p.x),abs(p.y))));
+}
+void main(){
+ if(solar){frag=vec4(1.);return;}
+ vec3 L=normalize(vec3(.398,.376,1.));
+ vec3 I=normalize(world-eye);
+ vec3 n0=normalize(normal);
+ vec3 c;
+ float vis=direct(sm);
+ vec3 sky=vec3(.166,.196,.253);
+ vec3 warm=vec3(1.6,.927,.426);
+ if(shell){
+   float u=st.x,v=st.y;
+   vec3 g=vec3(u*78.,v*41.,1.);
+   vec3 k=V(g);
+   vec3 n=normalize(n0+.079*k+.082*V(g*4.)+.048*V(g*10.));
+   if(dot(n,I)>0.)n=-n;
+   float m=fb(g*.13);
+   float wav=u+.004*sin(v*18.)+.0037*sin(v*35.)+.0011*sin(106.*v)+.0015*k.x;
+   float grey=fb(vec3(wav*75.,v*5.,81.))+.097*k.y;
+   float line=.77+.13*sin(911.*wav+.9*k.y)+.11*sin(291.*wav+.2*v);
+   float freckles=S(.58,.8,fb(g*2.)+.16*k.z);
+   float pigment=fb(vec3(wav*17.,v*4.4+1.4*sin(21.*wav)+.041*k.x,34.));
+   pigment+=.19*sin(v*13.+.73*sin(21.*u))-.124*S(.81,.94,u);
+   float rib=.5+.5*cos((v-.424)*35.+.23*sin(9.*v)+.22*sin(24.*u+v*4.));
+   vec3 dye=mix(vec3(.965,.769,.542),vec3(.31,.061,.017),S(.346,.666,pigment));
+   dye=mix(dye,vec3(.848,.77,.642),S(.81,.991,u)*(.61+.39*grey));
+   dye*=line*(.41+.73*grey+.51*m)*(.62+.38*rib)*(1.-.62*freckles);
+   float diff=max(.0,dot(n,L));
+   float spec=max(.0,dot(reflect(I,n),L));
+   float rim=pow(1.-sat(dot(n,-I)),3.);
+   float ao=.51+.49*S(-.21,1.72,world.y);
+   c=dye*(sky*(1.+n.y*.41)+warm*(.11+diff*vis))*(.79+.17*k.y+.18*rib)*ao;
+   c+=warm*(.09+.45*vis)*(.12*pow(spec,22.)+1.4*pow(spec,225.)+13.*pow(spec,1056.));
+   c+=vec3(1.5,.71,.32)*(.13+.69*rim)*S(.886,1.,u)*(.48+.52*rib)*(.52+.62*grey);
+   c+=sky*.56*rim*ao;
+   c+=vec3(.16,.083,.036)*ga((v-.42)*7.)*S(.84,.98,u);
+   c*=1.-.52*S(.67,.796,fb(g*.57)+.14*k.y);
+ }else{
+   vec3 k=local+mat.xyz*91.;
+   vec3 pit=V(k*16.);
+   vec3 rough=V(k*4.5);
+   float s=mat.w;
+   float basalt=1.-S(.075,.12,s);
+   float rust=S(.14,.2,s)*(1.-S(.215,.29,s));
+   float grey=S(.23,.28,s)*(1.-S(.376,.48,s));
+   float amber=S(.48,.52,s)*(1.-S(.57,.62,s));
+   float chalk=S(.78,.95,s);
+   float tr=sat(1.-.74*chalk-.96*basalt-.5*rust-.26*grey-.51*mat.z);
+   float tint=fb(k*2.35);
+   float grain=fb(k*6.31+.27*pit);
+   vec3 facet=normalize(cross(dFdx(world),dFdy(world)));
+   facet*=sign(dot(facet,n0));
+   vec3 n=normalize(mix(n0,facet,.123+.12*tr)+(.112-.068*tr)*(pit+rough*.75+.36*V(k*56.)));
+   float cosi=sat(dot(n,-I));
+   float diffuse=sat(dot(n,L));
+   float spec=sat(dot(reflect(I,n),L));
+   float fres=pow(1.-cosi,4.);
+   vec3 refr=refract(I,n,.654);
+   vec3 j=k+.43*refr+rough*.161;
+   float mixin=fb(3.7*j);
+   float crack=abs(N(3.72*j+.09*pit)-.48);
+   float veining=ga(crack*56.);
+   vec3 albedo=mix(vec3(.95,.806,.618),vec3(.83,.31,.063),rust);
+   albedo=mix(albedo,vec3(.995,.527,.122),amber);
+   albedo=mix(albedo,vec3(.314,.325,.348)*(.53+.71*mat.y),grey);
+   albedo=mix(albedo,vec3(.052,.035,.026)*(.24+1.28*mat.z),basalt);
+   float oc=clamp(.605+.46*local.y+.213*n0.y,.126,1.);
+   vec3 refl=reflect(I,n);
+   vec3 env=sky*(.71+.62*n.y)+vec3(.221,.121,.056)*(.55-.4*n.y);
+   vec3 lit=albedo*(env*oc+warm*(.025+.855*diffuse)*(.067+vis));
+   lit*=.61+.88*tint;
+   // Weathering, fracture veils and a refracted, mottled interior under the thin film.
+   float scatter=ga((mixin-.45)*17.)*.24+veining*.45+.31+1.17*grain;
+   float path=(.25+1.51*sqrt(cosi))*(.58+1.16*mixin);
+   vec3 trans=exp(-path*(vec3(.35,.55,.85)+vec3(.1,.31,1.3)*amber));
+   vec3 body=trans*warm*(.069+.97*vis)*(.42+.56*dot(refr,L))*scatter*albedo;
+   body+=albedo*env*(.23+1.44*tint)*oc+sky*.26*veining;
+   c=mix(lit,body,tr);
+   c*=.64+.46*grain+.37*mixin+.048*pit.y;
+   c*=1.-.54*S(.72,.84,grain);
+   c*=.68+.51*mat.y;
+   float wet=.52+.48*tr;
+   c+=sky*(.068+fres*1.39)*(.3+.68*S(-.06,.51,refl.y))*oc;
+   c+=vec3(1.28,.68,.246)*(.21+.79*vis)*(.14*pow(spec,11.)+.59*pow(spec,66.)+6.*pow(spec,426.))*wet;
+   c+=vec3(.35,.145,.029)*tr*vis*pow(1.-cosi,1.97);
+   c+=vec3(.49,.41,.27)*tr*oc*(.8*veining+.44*ga(26.*(mixin-.51)));
+   c+=vec3(.114,.081,.059)*albedo*oc*tr;
+   // Thin film that drains and darkens the pocket beneath the shell.
+   float drop=S(16.13,16.48,t);
+   vec2 delta=world.xz-vec2(-.49,.47);
+   float wetspot=1.-S(.35,1.31,length(delta)/(.7+1.62*drop)+.21*grain);
+   float shadowpath=length(delta+vec2(.12,.36)*(1.-drop));
+   float pen=ga(shadowpath*1.74)*S(14.,15.96,t)*(1.-S(16.126,16.46,t));
+   c*=1.-.46*wetspot*drop-.27*pen;
+   c+=vec3(1.13,.62,.19)*ga((shadowpath-.411)*8.)*S(14.9,15.86,t)*(1.-S(16.113,16.288,t))*vis*(.19+.58*tr);
+   c+=wetspot*vec3(.61,.33,.14)*ga((t-16.19)*4.3)*(.4+.6*tint)*vis;
+ }
+ frag=vec4(c,depth);
+}

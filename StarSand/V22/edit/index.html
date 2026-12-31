@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一粒沙的宇宙史 · 顺坡而下与半秒</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+body {margin:0}
+#main {position:relative; width:1920px; height:1080px; background:#020409; overflow:hidden}
+#flight, #pulse, #memory {position:absolute; inset:0; width:100%; height:100%}
+#flight, #pulse {object-fit:cover; z-index:1}
+#memory {z-index:3}
+</style>
+</head>
+<body>
+<div id="main" data-hf-id="hf-w0k2" data-composition-id="main" data-start="0" data-duration="142" data-width="1920" data-height="1080" data-fps="30">
+ <video id="flight" data-hf-id="hf-flight" class="clip" data-start="0" data-duration="110" data-track-index="0" src="assets/imported/1655f343-1298-4896-9ad2-cbed9b4cd1e9.mp4" poster="assets/imported/40a28509-122a-4a1d-a9a2-0d855cfeb4b8.png" muted playsinline preload="auto"></video>
+ <video id="pulse" data-hf-id="hf-pulse" class="clip" data-start="110" data-duration="32" data-track-index="0" src="assets/imported/8a174607-83f2-4832-b36c-b856e5f27a45.mp4" muted playsinline preload="auto"></video>
+ <audio id="score" data-hf-id="hf-music" class="clip" data-start="0" data-duration="142" data-track-index="1" src="assets/imported/ec9a0cb5-0b46-481a-ab82-0d87e2bff7ee.wav" data-volume="1"></audio>
+ <audio id="shore" data-hf-id="hf-foley" class="clip" data-start="0" data-duration="142" data-track-index="2" src="assets/imported/3cb03ff1-415b-45ab-9ac9-d3650fb653b1.wav" data-volume="1"></audio>
+ <div id="memory" data-hf-id="hf-memory" class="clip" data-composition-id="memory" data-composition-src="compositions/memory.html" data-start="0" data-duration="142" data-track-index="3" data-track-kind="captions"></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const film=gsap.timeline({paused:true});
+film.to({end:0},{end:1,ease:"none",duration:142},0);
+window.__timelines.main=film;
+</script>
+</body>
+</html>

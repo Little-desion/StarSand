@@ -1,0 +1,23 @@
+<template>
+<style>
+@font-face { font-family: "Noto Serif CJK SC"; src: url("assets/fonts/c2d3aa49-7238-4de3-910f-d1437e692d32.otf"); font-weight: 500; font-style: normal; }
+#memory-art {position:absolute;inset:0;pointer-events:none}
+#memory-art .line {position:absolute;left:0;right:0;top:814px;height:210px;display:flex;justify-content:center;align-items:center}
+#memory-art .verse {display:block;position:relative;box-sizing:border-box;white-space:nowrap;color:#fffdf4;font:500 46px/1.5 "Noto Serif CJK SC",serif;letter-spacing:5px;padding:63px 116px 63px 142px;text-shadow:0 2px 4px #061025,0 1px 12px rgba(0,5,15,.95);background:radial-gradient(ellipse closest-side,rgba(1,5,16,.55) 16%,rgba(1,7,17,.36) 60%,transparent);}
+</style>
+<div id="memory-art" data-composition-id="memory" data-hf-id="hf-memory-art" data-width="1920" data-height="1080" data-duration="18">
+ <div id="star" class="clip line" data-hf-id="hf-star" data-start="6.833333" data-duration="3.2" data-track-index="0"><span class="verse" data-hf-id="hf-first" id="v1">从前，我住在一颗星星里。</span></div>
+ <div id="departure" class="clip line" data-hf-id="hf-depart" data-start="11.3" data-duration="3.233333" data-track-index="0"><span class="verse" data-hf-id="hf-second" id="v2">离开那天，我没来得及回头。</span></div>
+</div>
+<script>
+(()=>{
+ const m=gsap.timeline({paused:true});
+ for (const [sel,at,end] of [["#v1",6.833333,10.033333],["#v2",11.3,14.533333]]) {
+  m.fromTo(sel,{opacity:0,y:9},{opacity:1,y:0,duration:.32,ease:"power2.out"},at);
+  m.to(sel,{opacity:0,duration:.26,ease:"sine.in"},end-.27);
+  m.set(sel,{opacity:0},end);
+ }
+ window.__timelines.memory=m;
+})();
+</script>
+</template>

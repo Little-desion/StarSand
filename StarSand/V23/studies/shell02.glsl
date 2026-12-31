@@ -1,0 +1,183 @@
+// Emission from thin, folded surfaces in an expanding remnant.
+// This process resolves edges smaller than steps of the warm density volume.
+vec3 laceSheet(vec3 o,vec3 v,vec3 sc,vec3 width,float side,float age,float size){
+    vec3 a=(o-sc)/width;
+    vec3 b=v/width;
+    float factor=length(b);
+    b/=factor;
+    float mid=-dot(a,b);
+    float impact=length(cross(a,b));
+    if(impact>1.178||mid<-.96)return vec3(.0);
+    float s0=sqrt(max(.0,1.-impact*impact));
+    vec3 ray=a+b*mid;
+    float z=sqrt(max(.0,1.226-impact*impact));
+    vec3 total=vec3(.0);
+    for(int i=0;i<2;i++){
+        float sign0=i==0?-1.:1.;
+        vec3 p=ray+sign0*b*z*.839;
+        if(mid+sign0*s0<.0)continue;
+        vec3 n=normalize(p);
+        float R=1.;
+        vec4 u=turb(n*.466+vec3(.0,.0,side+.0041*age));
+        vec4 d=turb(n*1.167+.091*u.xyz+vec3(.004*age,.31,.0));
+        R=.944+.105*u.z+.091*d.w-.071*u.w;
+        vec3 q=n+.147*u.xyz+.078*d.xyz;
+        q.xz=mat2(.944,.329,-.329,.944)*q.xz;
+        vec4 j=turb(q*1.76+.017*d.xyz-.009*n*age);
+        vec4 f=turb(q*4.94+.154*d.xyz+.115*j.xyz-.013*n*age);
+        vec4 k=turb(q*13.661+.226*j.xyz+.128*f.xyz+.053*u.xyz);
+        vec4 h0=turb(q*26.701+.234*k.xyz+.147*f.xyz-.029*n*age);
+        float pin=impact-R-.036*j.z-.017*f.w-.008*k.x;
+        float edge=exp(-abs(pin)*11.6);
+        float depth=1.-S(-.021,.072,pin);
+        float tide=.79*j.w+.55*d.z+.36*f.a+.21*k.x+.094*h0.z+.24*u.z;
+        float twist=.623*u.w+.293*d.x+.18*j.z+.08*f.w+.075*h0.z;
+        float ps=ga((tide+.117)*13.7);
+        float phase=2.1*twist+.114+.046*sin(11.*twist+2.17*tide-.07*age);
+        float electric=ga((phase+.692*tide)*11.7);
+        float fiber=ga((phase+.077*f.z-.18)*34.);
+        float white=ga((phase-.159*k.w+.319*tide+.19)*18.);
+        float glint=ga((tide-.137+twist*.27+.05*f.y)*29.16);
+        float stream=pow(sat(.563+.416*u.x+.381*d.z+.436*j.w+.209*k.z),2.41);
+        float dust=exp(1.01*h0.w+.927*k.w+.623*f.w+.873*j.z-.716);
+        float rise=pow(sat(.54+.661*d.w+.537*j.x+.36*k.y+.16*u.x),2.86);
+        float jets=.023+1.03*ps+.886*electric+.38*white+.82*fiber+.451*glint;
+        float current=(.159+.78*depth+.183*edge)*jets*(.076+.86*rise+.341*stream)*dust;
+        float rim=edge*(.077+.36*rise+.34*stream+.66*jets)*dust;
+        float sweep=ga(pin*84.)*(.076+.51*rise+.755*ps+.23*fiber);
+        float mist=ga((phase+.3*tide)*3.6)*(.18+.29*stream)*(.291+rise)*dust;
+        float energy=(depth*(current*.61+mist)+rim*.541+.688*sweep)*(i==0?1.:.57);
+        float incandescent=sat(.257+.37*electric+.27*ps+.534*rise+.327*j.w+.236*f.x);
+        vec3 orange=mix(vec3(1.33,.078,.017),vec3(1.944,.814,.23),incandescent);
+        orange+=vec3(.518,.836,1.041)*pow(incandescent,6.);
+        vec3 teal=mix(vec3(.014,.101,.584),vec3(.263,1.138,1.913),incandescent);
+        vec3 col=side==0.?teal:mix(orange,teal,S(.42,1.13,.117+u.w+.33*j.a+.352*k.z));
+        float d0=length(p.yz);
+        float fringe=1.-S(1.083,1.176,impact);
+        float band=side==0.?1.:S(-.673,-.061,n.y*side+.31*j.x+.16*u.z);
+        total+=fringe*col*min(4.2,energy)*band;
+    }
+    return total*size;
+}
+vec3 windings(vec3 o,vec3 v,float age){
+    vec3 f=laceSheet(o,v,vec3(.0,.018,-.025),vec3(.755,.913,.688),.0,age,.961);
+    vec3 a=laceSheet(o,v,vec3(.062,-.691,.091),vec3(.51,.885,.612),-1.,age,1.86);
+    vec3 b=laceSheet(o,v,vec3(-.031,.755,-.073),vec3(.619,.963,.713),1.,age,1.13);
+    return f+a+b;
+}
+
+// The old star appears only after the camera has overtaken the flow.
+// One non-spherical shell includes both the hydrogen lobes and the
+// shock-heated blue inner ejecta. All are integrated along the same rays.
+vec3 mother(vec3 ro,vec3 rd,vec3 bg){
+    float show=ease(153.23,155.77);
+    if(show<.001)return bg;
+    float dt=t-160.;
+    float rad=2.103+.097*clamp(dt,-9.,3.)+.034*max(.0,dt-3.);
+    float travel=ease(160.43,171.04);
+    float az=.115+.009*dt;
+    float tilt=-.179-.009*min(8.,dt);
+    vec3 o=ro/rad;
+    vec3 v=rd;
+    o.yz=R(-az)*o.yz;v.yz=R(-az)*v.yz;
+    o.xz=R(-tilt)*o.xz;v.xz=R(-tilt)*v.xz;
+    o.xy=R(.181)*o.xy;v.xy=R(.181)*v.xy;
+    float closest=-dot(o,v);
+    if(closest<-1.91)return bg;
+    float b=length(cross(o,v));
+    vec3 O=o/vec3(1.241,1.994,1.153),V=v/vec3(1.241,1.994,1.153);
+    vec2 hit=sphereHit(O,normalize(V),1.)/length(V);
+    if(hit.y<.012)return bg;
+    float left=max(.0,hit.x),right=hit.y;
+    int count=76;
+    float ds=(right-left)/float(count);
+    float offset=.206+.588*h(gl_FragCoord.xy);
+    float trans=1.;
+    vec3 sum=vec3(.0);
+    vec3 light=vec3(.0);
+    float narrow=.876+.092*ease(153.,165.);
+    float rot=.021*dt;
+    float scale=1.-.024*dt;
+    float heat=0.;
+    float dustLane=.0;
+    float flash=ga(.953*(t-160.023));
+    for(int i=0;i<76;++i){
+        float step0=left+ds*(float(i)+offset);
+        vec3 p=o+step0*v;
+        float cap=1.-S(.774,.999,length(p/vec3(1.241,1.994,1.153)));
+        float r=length(p);
+        vec3 n=p/max(r,.0001);
+        float a=abs(p.y);
+        float wing=length(p.xz);
+        float flank=ga((a-.94)/.661);
+        float shell=.237+.421*flank+.049*p.y+.057*sin(6.9*p.y+.2)-.31*S(1.29,1.721,a);
+        float range=wing-shell;
+        if(wing>.99||a>1.883)continue;
+        vec3 q=p+n*(.063-.0067*dt);
+        q.xy=R(.111*p.y+.019*p.z+.003*dt)*q.xy;
+        vec4 u=turb(q*.613+.18*n+vec3(.0,.0,.0069*dt));
+        vec4 m=turb(q*1.827+.123*u.xyz+.207*n+vec3(.002,.004,.008)*dt);
+        vec4 a0=turb(q*4.83+.118*m.xyz+.142*u.xyz-.023*n*dt);
+        vec4 f=turb(q*11.49+.223*m.xyz+.11*a0.xyz+.111*u.xyz+.008*dt);
+        float lace=.574*m.w+.447*a0.z+.696*u.x+.32*f.x;
+        float ripple=ga((lace-.17)*9.4);
+        float wick=ga((lace+.137*f.z+.234)*17.);
+        float smooth0=.116*u.z+.076*u.w+.058*m.z+.041*a0.w+.019*f.w;
+        float r0=r+.031*u.w+.034*a0.x+.041*m.x+.033*u.y;
+        float bow=range+1.447*smooth0+.014*sin(a*29.+u.x*4.7);
+        float skirt=exp(-abs(bow)*6.4)*(1.-S(1.44,1.736,a));
+        float cusp=ga(bow*49.)+.41*ga((bow+.083+.044*a0.z)*38.);
+        float fire=ga((bow-.071)*13.1)*(.64+.47*m.x+.47*u.w);
+        float sphere=.709+.29*sq(n.y)-.044*n.z;
+        float edge=r0-sphere+.113*u.z;
+        float bubble=ga((edge+.13*u.z+.051*m.x+.042*f.z)*7.);
+        float sheet=ga((edge+.11*u.z+.177-.08*m.w)*41.);
+        float fingers=ga((edge+.18+.197*u.x+.046*m.z)*8.6);
+        float blast=ga((edge-.153*u.w)*36.6);
+        float core=exp(-r*3.71);
+        float plume=ga(length(p.xz+vec2(.114,.011))*(5.8+3.*flank))*ga(p.y*.643);
+        float belt=ga((length(p.xy)-.52+.11*u.y+.044*m.a)*12.)*ga(p.z*4.7);
+        float fire0=pow(sat(.527+.69*u.a+.527*m.z+.32*a0.a+.39*f.w),2.18);
+        float cloud=exp(.831*u.w+1.24*m.x+.974*a0.z+.884*f.y-.993);
+        float cold=pow(sat(.38+.67*u.x+.63*m.w+.32*f.y),2.31);
+        float limb=.19+.87*pow(1.-abs(dot(v,normalize(vec3(p.x,.013*sign(p.y),p.z)))),1.47);
+        float opacity=(.344+.836*cloud)*(.52+1.21*fire0);
+        float threads=pow(sat(.63+.591*m.y+.352*f.a),3.76);
+        float veils=skirt*(.217*fire+.162*threads+.058+cusp*.31)+.063*flank*fire;
+        float curl=(.44*cusp+.54*fire+.334*skirt)*(.241+2.73*ripple+1.33*wick)*(.15+1.27*threads);
+        float light0=(.17+1.44*flank)*(.24+.991*limb);
+        float shellLight=(curl*cloud+.98*veils*opacity)*light0*(1.-S(1.52,1.742,a));
+        float knot=ga((r0-.49)*9.)*pow(sat(.59+.442*u.z+.612*m.y),2.34);
+        float center=(.83*bubble+.62*sheet+.341*blast+.41*fingers)*(cold+.231*threads)*(.19+1.62*ripple+.671*wick)*cloud;
+        vec3 fireColor=mix(vec3(1.67,.062,.009),vec3(1.87,.591,.136),sat(.37+.264*m.w+.484*ripple+.287*fire0));
+        fireColor+=milk*(.063+.5*sat(.81*wick+.38*threads+.31*u.z-.42));
+        vec3 blue=mix(vec3(.016,.159,.573),vec3(.169,.841,1.716),sat(.47+.483*f.x+.534*fingers+.424*m.z));
+        vec3 source=fireColor*shellLight+blue*center;
+        source+=solder*.821*cloud*(.049*plume+.097*core+.163*belt+.27*knot);
+        source+=arctic*(.32+.21*m.w)*(.21*fingers+.047*bubble+.38*core)*(.24+fire0+.421*cloud);
+        // Optically thick seams pass across the hot gas and screen the far lobe.
+        float dark=pow(sat(.48+.67*u.a+.42*m.w+.48*a0.z),3.11);
+        float mass=(.47*skirt+.513*cusp+.291*bubble+.38*sheet+.22*fingers)*opacity;
+        float cloud0=dark*(.22+3.78*skirt+1.82*flank+.811*belt)*ga(r*.74)*(.37+1.64*threads);
+        float ds0=ds*cap;
+        sum+=trans*source*ds0*.936;
+        trans*=exp(-ds0*(mass*3.16+4.33*cloud0));
+        if(step0<closest)heat+=ds0*cloud0;
+        if(trans<.002)break;
+    }
+    float glint=exp(-2.06*heat);
+    float beam=dot(v,normalize(-o));
+    float lamp=(1.14+.73*flash)*glint*S(.01,.41,beam);
+    vec3 f=normalize(-o);
+    float along=dot(v,normalize(cross(f,vec3(0.,.0,1.))))*length(o);
+    float height=dot(v,normalize(cross(f,vec3(0.,1.,.0))))*length(o);
+    vec3 ice=vec3(.763,1.416,2.371);
+    vec3 center=ice*(.117*exp(-b*4.1)+.338*exp(-b*18.)+5.13*ga(b*93.1));
+    center+=milk*(.089*exp(-abs(height)*42.-abs(along)*5.)+.361*exp(-abs(height)*346.-abs(along)*12.));
+    center+=arctic*.061*ga(b*2.51);
+    sum=pow(max(vec3(0.),sum),vec3(1.451,1.537,1.41))*1.341;
+    vec3 strands=windings(o,v,dt);
+    sum+=strands*exp(-1.61*heat);
+    sum+=lamp*center*(1.124+.288*flash);
+    return mix(bg,sum+trans*bg,show);
+}

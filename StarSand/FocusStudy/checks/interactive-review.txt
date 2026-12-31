@@ -1,0 +1,9 @@
+initial [ 8.5, 14, 12 ]
+position { x: 114.078125, y: 195.484375, width: 1051.84375, height: 591.65625 }
+choice 跟到了，就是这一粒。 点「重播」核对刚才的路线。
+other 差开了。浅色小点是你选的位置，蓝圈里是摄影机跟的那粒。 点「重播」核对刚才的路线。
+track [ true, 0.5, false, 12 ]
+plain [ false, 1, false, 13 ]
+diagrams 14
+mobile width 390
+errors []

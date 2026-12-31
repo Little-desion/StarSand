@@ -1,0 +1,1 @@
+void main(){frag=textureLod(src,uv,0.);}

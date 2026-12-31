@@ -1,0 +1,16 @@
+trial index, long take frame, mean gray deviation (0–255), center deviation
+0.0 225.0 0.504 0.514
+40.0 265.0 0.518 0.524
+79.0 304.0 0.519 0.531
+99.0 324.0 0.493 0.498
+104.0 329.0 0.539 0.547
+105.0 1290.0 0.512 0.519
+106.0 1291.0 0.516 0.526
+111.0 1296.0 0.515 0.517
+147.0 1332.0 0.498 0.505
+165.0 1350.0 0.507 0.522
+240.0 1425.0 0.492 0.495
+254.0 1439.0 0.553 0.557
+frames 105 mean error 0.508 worst frame 329 worst mean error 0.539
+frames 150 mean error 0.505 worst frame 1439 worst mean error 0.553
+frames 255 mean error 0.506 worst frame 1439 worst mean error 0.553

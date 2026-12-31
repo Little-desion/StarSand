@@ -1,0 +1,30 @@
+“离开那天，我没来得及回头。”
+
+一粒沙记得，自己曾住在一颗星星里。
+在地球上，它做了很久的山。后来，一阵风把它带到了海边。
+直到人类把它做成一枚芯片，它终于能算一算，离开故乡的那半秒里，究竟发生了什么。
+
+《一粒沙的宇宙史》｜原创三维科幻短片
+
+这三分钟，我们改到了第 23 版。
+有个问题一直让我们犯难。沙滩上有那么多沙，怎么让你认出其中一粒？
+它得跟旁边的沙一样大，也不能偷偷给它加个光圈。最后，我们给它找了个赭色的同伴。
+
+看到暴风雪的时候，留意一下它们。戴上耳机，听到最后一声。
+
+技术栈
+模型｜GPT-6.3 Astra（Codex）
+计算｜Python 3.13、NumPy、SciPy
+渲染｜ModernGL（OpenGL 4.1）、GLSL · Apple M2
+后期｜FFmpeg、OpenMotion
+原创配乐｜《远岸》· Python 编曲，VSCO 2 Community Edition 采样
+
+片中的核心坍缩与半秒演算均为艺术演绎。
+运镜灵感来自《两千年前我们抬头问天，两千年后我们奔赴星海！》（BV1u5U7zqE58）
+
+素材致谢
+星面纹理 · NASA SDO/AIA
+仙后座 A · NASA, ESA, CSA, STScI, Danny Milisavljevic (Purdue University), Ilse De Looze (UGhent), Tea Temim (Princeton University). Image processing by Alyssa Pagan (STScI).
+地形 · Mapzen Terrain Tiles. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+环境光与沙地 · Poly Haven
+字体 · Noto Serif CJK SC

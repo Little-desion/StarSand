@@ -1,0 +1,37 @@
+frames 4260 4260
+minimal change between consecutive frames 1.1891652494331066
+middle strip 0-255 absolute deviation [0.481 0.498 0.533 0.591 0.626] maximum at 1196
+frames over threshold 0 []
+line 6.366667 8.833333 change [ 0.51 14.53  0.51]
+line 11.5 14.6 change [ 0.48 15.51  0.49]
+line 21.166667 24.866667 change [ 0.49 12.75  0.4 ]
+line 33.633333 37.233333 change [ 0.47 16.11  0.5 ]
+title 49.066667 51.566667 change [0.49 9.21 0.5 ]
+line 53.066667 56.733333 change [ 0.49 13.94  0.53]
+line 58.666667 62.233333 change [ 0.5  12.51  0.48]
+line 64.7 67.8 change [ 0.48 15.74  0.49]
+line 104.0 108.3 change [ 0.53 14.32  0.52]
+line 111.0 115.0 change [ 0.55 12.09  0.54]
+line 121.8 125.6 change [ 0.49 10.57  0.5 ]
+line 130.0 133.6 change [ 0.51 20.56  0.54]
+first and last frame mean 27.959467120181404 74.41889880952381
+edit 38 difference from source [0.61 0.59 0.58] motion [22.61 22.59 21.8 ]
+edit 40 difference from source [0.6  0.6  0.59] motion [23.42 23.29 23.11]
+edit 42.1667 difference from source [0.47 0.48 0.48] motion [4.01 4.15 4.17]
+edit 42.45 difference from source [0.47 0.46 0.49] motion [3.57 3.53 3.57]
+edit 43.065 difference from source [0.49 0.47 0.48] motion [3.7  3.72 3.79]
+edit 44.27 difference from source [0.47 0.48 0.47] motion [4.76 4.74 4.7 ]
+edit 48 difference from source [0.49 0.49 0.49] motion [7.99 8.03 8.  ]
+edit 50 difference from source [0.47 0.46 0.45] motion [7.72 7.45 7.43]
+edit 53 difference from source [0.48 0.48 0.49] motion [4.39 4.21 4.13]
+edit 110 difference from source [0.5  0.52 0.51] motion [12.71 12.55 12.23]
+edit 121 difference from source [0.5  0.49 0.48] motion [3.03 3.05 3.08]
+edit 128 difference from source [0.53 0.54 0.53] motion [4.41 4.36 4.27]
+edit 135 difference from source [0.52 0.52 0.52] motion [5.26 5.27 5.31]
+clock plate 112 difference 0.5
+clock plate 113.5 difference 7.45
+clock plate 116 difference 10.79
+clock plate 127 difference 9.51
+clock plate 131 difference 11.02
+clock plate 141.9 difference 7.7
+mean frame changes 41, 41.5, 42 ... 44.5 [8.45 5.15 3.87 3.72 3.82 3.85 4.76 5.52]

@@ -1,0 +1,7 @@
+35.74 FX peak and rms, before/after [0.1025 0.0242] [0.0978 0.0275]
+36.3 FX peak and rms, before/after [0.0901 0.0248] [0.1187 0.0291]
+37.485 FX peak and rms, before/after [0.5343 0.0736] [0.2081 0.061 ]
+39.391 FX peak and rms, before/after [0.3008 0.0442] [0.1436 0.0334]
+40.666 FX peak and rms, before/after [0.2032 0.0423] [0.2032 0.0423]
+44.84 FX peak and rms, before/after [0.284  0.0286] [0.284  0.0286]
+Mix peak dBFS -1.84
